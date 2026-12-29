@@ -1,0 +1,15 @@
+# docker compose -f compose.test.yaml run --rm --build test
+name: konvert-test
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: tender, POSTGRES_PASSWORD: tender, POSTGRES_DB: tender_test }
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U tender -d tender_test
+      interval: 1s
+      retries: 30
+  test:
+    build: { context: ., target: test }
+    environment: { DATABASE_URL: "postgres://tender:tender@db:5432/tender_test" }
+    depends_on: { db: { condition: service_healthy } }
