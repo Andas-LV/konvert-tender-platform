@@ -59,6 +59,15 @@ docker compose exec -e ADMIN_EMAIL=you@company.kz -e ADMIN_PASSWORD=ваш-па�
 
 HTTPS обеспечивает внешний прокси, он в проект не входит. `docker compose down -v` удаляет базу вместе с файлами.
 
+## Размещение на Vercel
+
+1. В Vercel: Add New, Project, выберите этот репозиторий. Пока не нажимайте Deploy или не обращайте внимания на первую ошибку сборки: базы ещё нет.
+2. В проекте: Storage, Create Database, Neon (Postgres), бесплатный план, регион Frankfurt. Подключите базу к проекту. Переменная `DATABASE_URL` появится сама.
+3. Settings, Environment Variables: `DEMO_MODE=true`, `SEED_DEMO=true`, `COOKIE_SECURE=true`.
+4. Deployments, Redeploy. При сборке создаются таблицы, а пустая база заполняется тестовыми данными. Повторная сборка данные не меняет.
+
+Файлы в одной форме ограничены 4 МБ: Vercel не принимает запросы больше 4,5 МБ. Счётчик неудачных входов хранится в памяти, поэтому на Vercel он считает попытки отдельно в каждом экземпляре.
+
 ## Проверки
 
 Правила на отдельной временной базе PostgreSQL:

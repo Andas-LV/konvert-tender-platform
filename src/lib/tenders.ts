@@ -63,7 +63,7 @@ const BIDDERS = `u.company_id IN (SELECT company_id FROM bids WHERE tender_id = 
 
 async function saveFiles(c: pg.PoolClient, tenderId: number, bidId: number | null, files: Upload[]) {
   for (const f of files) {
-    if (f.data.length > 5 * 1024 * 1024) fail(`Файл «${f.name}» больше 5 МБ.`);
+    if (f.data.length > 4 * 1024 * 1024) fail(`Файл «${f.name}» больше 4 МБ.`);
     if (!/\.(pdf|docx?|xlsx?|png|jpe?g|zip)$/i.test(f.name)) fail(`Файл «${f.name}»: подходят PDF, Word, Excel, PNG, JPG и ZIP.`);
     await c.query('INSERT INTO files (tender_id, bid_id, name, mime, size, data) VALUES ($1,$2,$3,$4,$5,$6)',
       [tenderId, bidId, f.name.slice(0, 200), f.mime || 'application/octet-stream', f.data.length, f.data]);

@@ -48,7 +48,7 @@ export function TenderForm({ id, initial }: { id: number | null; initial: Tender
           <label>Плановый бюджет, ₸<input name="budget" defaultValue={initial.budget} required inputMode="decimal" /><small>Поставщики его не увидят</small></label>
           <label>Приём предложений до<input type="datetime-local" name="deadline" defaultValue={initial.deadline} required /><small>Время Казахстана, UTC+5</small></label>
         </div>
-        <label>Документы<input type="file" name="files" multiple /><small>PDF, Word, Excel, PNG, JPG или ZIP, вместе до 5 МБ</small></label>
+        <label>Документы<input type="file" name="files" multiple /><small>PDF, Word, Excel, PNG, JPG или ZIP, вместе до 4 МБ</small></label>
       </fieldset>
 
       <fieldset>

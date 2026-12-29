@@ -41,7 +41,7 @@ export function BidForm({ tenderId, items, bid, hasFiles }: { tenderId: number; 
         </div>
         <label>Комментарий<textarea name="comment" rows={3} maxLength={2000} defaultValue={bid?.comment} /></label>
         <label>Документы<input type="file" name="files" multiple />
-          <small>PDF, Word, Excel, PNG, JPG или ZIP, вместе до 5 МБ.{hasFiles && ' Новые файлы заменят загруженные раньше.'}</small></label>
+          <small>PDF, Word, Excel, PNG, JPG или ZIP, вместе до 4 МБ.{hasFiles && ' Новые файлы заменят загруженные раньше.'}</small></label>
       </fieldset>
     </ActionForm>
   );

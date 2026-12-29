@@ -84,7 +84,7 @@ if ((await one<{ n: number }>(pool, 'SELECT count(*)::int n FROM users'))!.n) {
   await shift(racks, 3 * HOUR);
 
   // 4–5. Идёт приём
-  const film = await create({ title: 'Стрейч-плёнка и поддоны на квартал', category: 'Упаковка и расходные материалы', budget: 6_500_000, deadline: at(3 * DAY),
+  const film = await create({ title: 'Стрейч-плёнка и поддоны на квартал', category: 'Упаковка и расходные материалы', budget: 6_500_000, deadline: at(30 * DAY),
     description: 'Поставка партиями раз в две недели по графику. Первая партия нужна в течение пяти дней после подписания договора.',
     items: [{ name: 'Стрейч-плёнка 500 мм, 20 мкм, рулон 2 кг', quantity: 1800, unit: 'рулон' }, { name: 'Поддон деревянный 1200×800, первый сорт', quantity: 700, unit: 'шт' }] });
   await bid(s1, film, [1_650, 4_200], 5, 0);
@@ -93,7 +93,7 @@ if ((await one<{ n: number }>(pool, 'SELECT count(*)::int n FROM users'))!.n) {
   const q = (await one<{ id: number }>(pool, 'SELECT min(id) id FROM questions'))!;
   await T.answerQuestion(buyer, q.id, 'Да, более плотная плёнка подходит. Количество рулонов и вес должны остаться прежними.');
 
-  await create({ title: 'Техническое обслуживание погрузчиков на год', category: 'Ремонт и обслуживание', budget: 5_200_000, deadline: at(20 * HOUR),
+  await create({ title: 'Техническое обслуживание погрузчиков на год', category: 'Ремонт и обслуживание', budget: 5_200_000, deadline: at(14 * DAY),
     weight_price: 50, weight_delivery: 40, weight_warranty: 10,
     description: 'Плановое обслуживание 12 электропогрузчиков раз в квартал и срочные выезды. В сроке укажите, через сколько дней готовы начать.',
     items: [{ name: 'Плановое обслуживание погрузчика', quantity: 48, unit: 'выезд' }, { name: 'Срочный выезд механика', quantity: 20, unit: 'выезд' }] });
@@ -102,7 +102,7 @@ if ((await one<{ n: number }>(pool, 'SELECT count(*)::int n FROM users'))!.n) {
   const water = await create({ title: 'Питьевая вода для офиса и склада', category: 'Услуги', budget: 900_000,
     description: 'Доставка бутилированной воды два раза в неделю.', items: [{ name: 'Вода 18,9 л', quantity: 1200, unit: 'бутыль' }] });
   await T.closeTender(buyer, water, 'cancelled', 'Вода включена в договор с арендодателем.');
-  await create({ title: 'Уборка складских помещений', category: 'Услуги', budget: 3_600_000, deadline: at(10 * DAY),
+  await create({ title: 'Уборка складских помещений', category: 'Услуги', budget: 3_600_000, deadline: at(45 * DAY),
     description: 'Ежедневная уборка 4 000 м² и генеральная уборка раз в месяц.', items: [{ name: 'Комплексная уборка, 4 000 м²', quantity: 12, unit: 'месяц' }] }, false);
 
   await pool.query(`UPDATE notifications SET is_read = true WHERE text LIKE 'Новый тендер%' OR link LIKE $1`, [`/tenders/${uniform}`]);

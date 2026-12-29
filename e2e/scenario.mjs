@@ -86,7 +86,7 @@ async function bid(p, price, daysN, warranty, name) {
   await p.setInputFiles('[name=files]', { name: 'Паспорт изделия.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 demo') });
   if (!name) {
     await p.setInputFiles('[name=files]', { name: 'big.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(6_000_000) });
-    await btn(p, 'Запечатать и подать').click(); await sees(p, 'Файлы вместе больше 5 МБ');
+    await btn(p, 'Запечатать и подать').click(); await sees(p, 'Файлы вместе больше 4 МБ');
     await p.setInputFiles('[name=files]', []);
   }
   if (name) { await noOverflow(p, name); await shot(p, name, true); }

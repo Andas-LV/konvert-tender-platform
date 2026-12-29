@@ -20,11 +20,11 @@ export function ActionForm({ action, submit, children, kind = 'primary', classNa
       e.preventDefault();
       const data = new FormData(e.currentTarget);
       const size = data.getAll('files').reduce((s, f) => s + (f instanceof File ? f.size : 0), 0);
-      setTooBig(size > 5 * 1024 * 1024);
-      if (size <= 5 * 1024 * 1024) startTransition(() => dispatch(data));
+      setTooBig(size > 4 * 1024 * 1024);
+      if (size <= 4 * 1024 * 1024) startTransition(() => dispatch(data));
     }}>
       {children}
-      {(tooBig || state.error) && <p className="msg error" role="alert">{tooBig ? 'Файлы вместе больше 5 МБ. Уберите лишние или сожмите их.' : state.error}</p>}
+      {(tooBig || state.error) && <p className="msg error" role="alert">{tooBig ? 'Файлы вместе больше 4 МБ. Уберите лишние или сожмите их.' : state.error}</p>}
       {state.ok && <p className="msg ok" role="status">{state.ok}</p>}
       <button className={`btn ${kind}`} disabled={pending}>{pending ? 'Подождите…' : submit}</button>
     </form>
